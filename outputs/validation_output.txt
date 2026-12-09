@@ -1,0 +1,26 @@
+                                                                                     split                                   model  n_train  n_test     MAE    RMSE  MAPE_%  MedAPE_%    R2     bias
+                                                                A_train_JanApr_test_MayJun           baseline_median_rate_per_mile    19110    9696 206.184 654.180  11.011     7.046 0.821  -90.081
+                                                                A_train_JanApr_test_MayJun                      baseline_loglinear    19110    9696 182.193 658.464   7.273     4.822 0.819 -148.764
+                                                                A_train_JanApr_test_MayJun                             lgbm_l2_log    19110    9696 147.317 644.730   6.341     3.226 0.826  -64.649
+                                                                A_train_JanApr_test_MayJun                          lgbm_huber_log    19110    9696 135.799 641.438   5.836     2.828 0.828  -66.327
+                                                                A_train_JanApr_test_MayJun                     lgbm_huber_log+trim    19110    9696 101.681 631.240   4.168     1.492 0.834  -63.271
+                                                                A_train_JanApr_test_MayJun lgbm_huber_log+trim+day_signals (FINAL)    19110    9696  90.128 629.156   3.810     1.261 0.835  -53.409
+                                                                B_train_JanJun_test_JulAug           baseline_median_rate_per_mile    28806    9671 222.731 662.875  10.106     6.699 0.802   40.758
+                                                                B_train_JanJun_test_JulAug                      baseline_loglinear    28806    9671 133.022 628.934   5.933     3.185 0.822  -22.245
+                                                                B_train_JanJun_test_JulAug                             lgbm_l2_log    28806    9671 129.003 629.826   5.847     2.821 0.821  -62.935
+                                                                B_train_JanJun_test_JulAug                          lgbm_huber_log    28806    9671 121.994 627.869   5.539     2.572 0.823  -62.167
+                                                                B_train_JanJun_test_JulAug                     lgbm_huber_log+trim    28806    9671 112.158 625.064   5.040     2.081 0.824  -57.461
+                                                                B_train_JanJun_test_JulAug lgbm_huber_log+trim+day_signals (FINAL)    28806    9671 110.724 624.408   5.014     1.976 0.825  -63.729
+                                                                C_train_JanAug_test_SepOct           baseline_median_rate_per_mile    38477    9523 229.097 670.660  10.487     6.801 0.807   40.929
+                                                                C_train_JanAug_test_SepOct                      baseline_loglinear    38477    9523 132.851 636.743   6.067     3.090 0.826  -24.576
+                                                                C_train_JanAug_test_SepOct                             lgbm_l2_log    38477    9523 149.747 645.621   6.447     3.679 0.821 -116.580
+                                                                C_train_JanAug_test_SepOct                          lgbm_huber_log    38477    9523 145.639 644.437   6.266     3.579 0.822 -116.328
+                                                                C_train_JanAug_test_SepOct                     lgbm_huber_log+trim    38477    9523 139.235 642.043   5.923     3.391 0.823 -115.842
+                                                                C_train_JanAug_test_SepOct lgbm_huber_log+trim+day_signals (FINAL)    38477    9523 112.610 634.928   4.930     2.283 0.827  -85.561
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington)           baseline_median_rate_per_mile    35438   12562 239.400 599.378  10.327     6.996 0.839   93.378
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington)                      baseline_loglinear    35438   12562 141.759 541.919   6.475     3.731 0.868    7.449
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington)                             lgbm_l2_log    35438   12562 111.536 532.721   5.027     2.419 0.872  -21.628
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington)                          lgbm_huber_log    35438   12562 103.911 530.090   4.698     2.135 0.874  -23.088
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington)                     lgbm_huber_log+trim    35438   12562  87.745 527.840   3.998     1.568 0.875  -27.882
+D_unseen_cities(Bakersfield,Hartford,Memphis,New York,San Antonio,Toledo,Tulsa,Washington) lgbm_huber_log+trim+day_signals (FINAL)    35438   12562  75.106 525.887   3.521     1.150 0.876  -27.428
+done
