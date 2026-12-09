@@ -1,0 +1,17 @@
+train rows 48000 date range 2025-01-01 2025-10-31
+validation rows 12000 date range 2025-11-01 2025-12-31
+missing train: {'weight': 300, 'market_index': 374}
+missing valid: {'weight': 165, 'market_index': 249}
+negative weight train/valid: 292 145
+weight pinned at 47500 train: 1191
+distance/geodesic ratio > 1.5 train/valid: 214 55
+rate per mile > 5 (suspect spikes): 317
+rate per mile quantiles: {0.001: 0.437, 0.01: 1.674, 0.5: 2.145, 0.99: 3.177, 0.999: 10.069}
+ratio>1.5 rows: median rate/reported-mile 2.912 vs rate/geodesic-mile 4.768 | all rows rate/reported-mile 2.145
+cities only in validation: ['Allentown', 'Charlotte', 'Chicago', 'Jackson', 'Knoxville', 'Laredo', 'Norfolk', 'San Diego'] | rows touching them: 1447
+Dec chart route Lexington->Fort Wayne rows in train: 32
+monthly median rate/mile: {1: 2.029, 2: 2.061, 3: 2.139, 4: 2.147, 5: 2.19, 6: 2.248, 7: 2.187, 8: 2.121, 9: 2.16, 10: 2.164}
+monthly mean market_index train: {1: 0.927, 2: 0.996, 3: 1.073, 4: 1.208, 5: 1.301, 6: 1.28, 7: 1.201, 8: 0.981, 9: 0.893, 10: 0.958}
+monthly mean market_index valid: {11: 0.919, 12: 0.935}
+median rate/mile by equipment: {'Dry Van': 2.046, 'Flatbed': 2.22, 'Reefer': 2.312}
+spearman with rate/mile: {'rpm': 1.0, 'market_index': 0.18, 'quote_signal': 0.091, 'weight': 0.196}
