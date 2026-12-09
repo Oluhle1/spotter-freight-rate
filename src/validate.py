@@ -13,9 +13,9 @@ import pandas as pd
 
 from .config import OUT, TARGET
 from .data import load_train, clean
-from .features import add_features, BASE, CALENDAR, FINAL
+from .features import add_features, BASE, CALENDAR, FINAL, LAYER
 from .metrics import report
-from .models import MedianRatePerMile, LogLinear, LGBM, TrimmedFit
+from .models import LGBM, LogLinear, MedianRatePerMile, StackedLGBM, TrimmedFit
 
 FOLDS = {
     "A_train_JanApr_test_MayJun": (("2025-01-01", "2025-04-30"), ("2025-05-01", "2025-06-30")),
@@ -31,7 +31,13 @@ def candidates():
         LGBM(objective="regression", name="lgbm_l2_log"),
         LGBM(objective="huber", name="lgbm_huber_log"),
         TrimmedFit(LGBM(objective="huber", name="lgbm_huber_log"), name="lgbm_huber_log+trim"),
-        TrimmedFit(LGBM(objective="huber", features=FINAL, name="lgbm_huber_log"), name="lgbm_huber_log+trim+day_signals (FINAL)"),
+        TrimmedFit(LGBM(objective="regression_l1", features=FINAL, name="lgbm_l1_log"),
+                   name="lgbm_l1_log+trim+day_signals"),
+        # Final model: tree + out-of-fold calibration.
+        StackedLGBM(features=FINAL, objective="regression_l1", layer_cols=None, smear_power=0.5,
+                    trim_threshold=0.9, name="stacked_lgbm_l1+oof_smear (FINAL)"),
+        StackedLGBM(features=FINAL, objective="regression_l1", layer_cols=LAYER, smear_power=0.5,
+                    trim_threshold=0.9, name="stacked_lgbm_l1+oof_smear+market_layer"),
     ]
 
 
@@ -58,7 +64,6 @@ def main():
         r = report(b[TARGET], m.fit(a).predict(b))
         rows.append({"split": f"D_unseen_cities({','.join(sorted(held))})", "model": m.name,
                      "n_train": len(a), "n_test": len(b), **r})
-
     res = pd.DataFrame(rows)
     OUT.mkdir(exist_ok=True)
     res.to_csv(OUT / "validation_results.csv", index=False)

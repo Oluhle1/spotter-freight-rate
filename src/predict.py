@@ -10,11 +10,18 @@ import pandas as pd
 from .config import ROOT, TEMPLATE_CSV
 from .data import load_train, load_valid, load_december, clean
 from .features import add_features, FINAL
-from .models import LGBM, TrimmedFit
+from .models import StackedLGBM
 
 
 def final_model():
-    return TrimmedFit(LGBM(objective="huber", features=FINAL, name="lgbm_huber_log"), name="FINAL")
+    """Final model: LightGBM on the log rate with the out-of-fold calibration from src/models.py.
+
+    Configuration chosen on the rolling-origin folds in src/validate.py:
+    L1 loss on the log target, label-error trimming at 0.9 log units, and the Duan smearing factor
+    estimated out-of-fold and shrunk by 0.5.
+    """
+    return StackedLGBM(features=FINAL, objective="regression_l1", layer_cols=None,
+                       smear_power=0.5, trim_threshold=0.9, name="FINAL")
 
 
 def december_predictions(model, train_raw, valid_feat, dec):
@@ -46,7 +53,8 @@ def main():
     train = add_features(clean(train_raw))
     valid = add_features(clean(load_valid()))
     model = final_model().fit(train)
-    print(f"trained on {len(train) - model.n_dropped} of {len(train)} labelled rows ({model.n_dropped} outlier rows dropped)")
+    print(f"trained on {len(train) - model.n_dropped} of {len(train)} labelled rows "
+          f"({model.n_dropped} outlier rows dropped); out-of-fold smearing factor {model.smear:.4f}")
 
     template = pd.read_csv(TEMPLATE_CSV)
     pred = pd.Series(model.predict(valid), index=valid["load_id"])

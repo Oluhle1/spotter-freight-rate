@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 data/*.csv
-*.pdf
 outputs/**/*.png
 reports/*.png
+reports/report.html
+# the assessment brief is not ours to publish, but the submission report is
+*.pdf
+!reports/assessment_report.pdf
